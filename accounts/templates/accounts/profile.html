@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Beauty Profile | GlowGuide</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f8f3;
+            color: #173c32;
+        }
+
+        .profile-card {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px #0001;
+        }
+
+        .section-title {
+            color: #173c32;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .guide-box {
+            background: #eef6e9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .btn-glow {
+            background: #173c32;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar bg-white px-4 py-3">
+    <a href="/" class="navbar-brand fw-bold">GlowGuide ✨</a>
+    <a href="/beauty-guide/" class="btn btn-outline-success">
+        Beauty Guide
+    </a>
+</nav>
+
+<div class="container">
+<div class="profile-card">
+
+    <h2 class="text-center fw-bold">
+        Your Beauty Profile 🌿
+    </h2>
+
+    <p class="text-center text-muted">
+        Help us understand your beauty needs.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h5 class="section-title">🧴 Skin Information</h5>
+
+        <div class="guide-box">
+            <strong>Not sure about your skin type?</strong>
+            <p class="mb-1">
+                Cleanse your face and wait around 30–60 minutes
+                without applying skincare products. Observe how
+                your skin feels.
+            </p>
+            <a href="/beauty-guide/#skin">
+                Learn how to identify your skin type →
+            </a>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Skin Type</label>
+            {{ form.skin_type }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Main Skin Concern</label>
+            {{ form.skin_concern }}
+        </div>
+
+        <hr>
+
+        <h5 class="section-title">💇 Hair Information</h5>
+
+        <div class="guide-box">
+            <strong>Not sure about your hair type?</strong>
+            <p class="mb-1">
+                Observe your natural hair pattern after washing
+                and allowing it to dry without styling.
+            </p>
+            <a href="/beauty-guide/#hair">
+                Learn how to identify your hair type →
+            </a>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hair Type</label>
+            {{ form.hair_type }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Main Hair Concern</label>
+            {{ form.hair_concern }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Scalp Type</label>
+            {{ form.scalp_type }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hair Porosity</label>
+            {{ form.hair_porosity }}
+            <small class="text-muted">
+                Choose Not Sure if you don't know.
+            </small>
+        </div>
+
+        <hr>
+
+        <h5 class="section-title">🌍 Location Preferences</h5>
+
+        <p class="text-muted">
+            Your location helps us provide climate-aware
+            beauty recommendations.
+        </p>
+
+        <div class="mb-3">
+            <label class="form-label">Country</label>
+            {{ form.country }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">City</label>
+            {{ form.city }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Preferred Currency</label>
+            {{ form.preferred_currency }}
+        </div>
+
+        <button type="button"
+                class="btn btn-outline-success mb-3"
+                onclick="detectLocation()">
+            📍 Use My Current Location
+        </button>
+
+        <p id="location-status" class="small text-muted"></p>
+
+        {{ form.latitude }}
+        {{ form.longitude }}
+
+        <hr>
+
+        <h5 class="section-title">💰 Monthly Budget</h5>
+
+        <div class="mb-4">
+            <label class="form-label">Product Budget</label>
+            {{ form.monthly_budget }}
+        </div>
+
+        <button type="submit" class="btn btn-glow w-100">
+            Save My Beauty Profile
+        </button>
+
+    </form>
+    <a href="{% url 'weather' %}"
+   class="btn btn-outline-success w-100 mt-3">
+    🌦️ View My Personalized Recommendations
+</a>
+</div>
+</div>
+
+<script>
+function detectLocation() {
+
+    const status = document.getElementById('location-status');
+
+    if (!navigator.geolocation) {
+        status.textContent =
+            "Geolocation is not supported by your browser.";
+        return;
+    }
+
+    status.textContent = "Detecting your location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            document.getElementById('id_latitude').value =
+                position.coords.latitude;
+
+            document.getElementById('id_longitude').value =
+                position.coords.longitude;
+
+            status.textContent =
+                "Location detected! Coordinates saved. " +
+                "Please enter or verify your country and city.";
+        },
+
+        function(error) {
+            status.textContent =
+                "Location permission denied or unavailable. " +
+                "You can enter your country and city manually.";
+        }
+    );
+}
+</script>
+
+</body>
+</html>
